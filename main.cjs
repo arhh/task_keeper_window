@@ -1,5 +1,5 @@
 const { app, BrowserWindow, Menu, MenuItem } = require('electron')
-const { log } = require('electron-log/main')
+const log = require('electron-log/main')
 const config = require("./config.json");
 
 const handleQuickNavigationClick = async (menuItem, focusedWindow, _) => {
@@ -7,6 +7,8 @@ const handleQuickNavigationClick = async (menuItem, focusedWindow, _) => {
 };
 
 // TODO Debug logging for auto-update, auto-update itself, and default sessionData to be snake-case
+
+log.initialize();
 
 const createWindow = () => {
   const win = new BrowserWindow({
@@ -72,5 +74,5 @@ app.on('window-all-closed', () => {
   app.quit();
 });
 
-console.log("Session data (inc. logged in account) stored in: " + app.getPath("sessionData"));
+log.info("Session data (inc. logged in account) stored in: " + app.getPath("sessionData"));
 
