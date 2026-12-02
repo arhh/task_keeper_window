@@ -36,6 +36,6 @@ jobs:
       with:
         name: distributable
         path: |
-          "dist/g-apps-navigator.AppImage"
-          "dist/latest-linux.yml"
+          dist/g-apps-navigator.AppImage
+          dist/latest-linux.yml
         retention-days: 1
