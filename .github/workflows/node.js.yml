@@ -34,13 +34,9 @@ jobs:
     - name: Upload distributable 
       uses: actions/upload-artifact@v7.0.2
       with:
-        name: appimage
-        path: dist/g-apps-navigator.AppImage
+        name: distributable
+        path: |
+          dist/g-apps-navigator.AppImage
+          dist/latest-linux.yml
         retention-days: 1
-      
-    - name: Upload release metadata 
-      uses: actions/upload-artifact@v7.0.2
-      with:
-        name: auto-update
-        path: dist/latest-linux.yml
-        retention-days: 1
+        archive: false
