@@ -2,7 +2,7 @@ const { app, BrowserWindow, Menu, MenuItem } = require('electron')
 const log = require('electron-log/main')
 const config = require("./config.json");
 const { autoUpdater } = require("electron-updater");
-const path = require('node:path');
+const npmPackage = require("./package.json");
 
 const handleQuickNavigationClick = async (menuItem, focusedWindow, _) => {
   await focusedWindow.loadURL(config.navigation[menuItem.id]);
@@ -30,8 +30,9 @@ const createWindow = () => {
   win.once('ready-to-show', () => {
     win.setTitle(config.title);
 
-    // Add quick navigation menu item
     const appMenu = Menu.getApplicationMenu();
+
+    // Add quick navigation menu item
     const quickNavigationMenuItem = new MenuItem({
       label: 'Quick Navigation',
       id: 'quick-nav',
@@ -59,6 +60,21 @@ const createWindow = () => {
       ]
     });
     appMenu.append(quickNavigationMenuItem);
+
+    // Add about box
+    const helpMenu = new MenuItem({
+      label: 'Help',
+      id: 'help',
+      submenu: [
+        {
+          id: 'version',
+          label: `Version: ${npmPackage.version}`,
+          enabled: false
+        }
+      ]
+    });
+    appMenu.append(helpMenu);
+
     Menu.setApplicationMenu(appMenu);
 
     win.show();
