@@ -1,9 +1,7 @@
 {
     "appUrl": "https://calendar.google.com",
-    "windowWidth": 1200,
-    "windowHeight": 768,
-    "title": "G Apps Navigator",
-    "titleCamelCase": "GAppsNavigator",
+    "windowWidth": 1920,
+    "windowHeight": 1200,
     "navigation": {
         "drive": "https://drive.google.com",
         "photos": "https://photos.google.com",

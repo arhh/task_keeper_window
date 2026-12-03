@@ -1,51 +1,41 @@
-name: Build App
+name: Default Workflow
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "dev" ]
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build-linux:
-    runs-on: "ubuntu-22.04"
+  build-publish:
+    runs-on: ubuntu-slim
   
     steps:
     - name: Check out repo
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7.0.1
       
-    - name: Build
-      uses: actions/setup-node@v4
+    - name: Setup Node.js
+      uses: actions/setup-node@v7.1.0
       with:
-        node-version: 18
-    - run: npm ci
-    - run: npm run make
-
-    - name: Upload artefact
-      uses: actions/upload-artifact@v4
-      with:
-        name: app-zip-ubuntu
-        path: out/make/zip/linux
-        retention-days: 1
-
-  build-mac:
-    runs-on: "macos-13"
-
-    steps:
-    - name: Check out repo
-      uses: actions/checkout@v4
+        node-version: 24
       
-    - name: Build
-      uses: actions/setup-node@v4
-      with:
-        node-version: 18
-    - run: npm ci
-    - run: npm run make
+    - name: Install project
+      run: npm ci
 
-    - name: Upload artefact
-      uses: actions/upload-artifact@v4
+    - name: Pack and publish
+      run: npm run package -- --publish onTagOrDraft
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Upload distributable artefacts
+      uses: actions/upload-artifact@v7.0.2
       with:
-        name: app-zip-mac
-        path: out/make/zip/darwin
+        name: distributable
+        path: |
+          dist/g-apps-navigator.AppImage
+          dist/latest-linux.yml
         retention-days: 1

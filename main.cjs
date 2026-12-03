@@ -1,26 +1,34 @@
 const { app, BrowserWindow, Menu, MenuItem } = require('electron')
+const log = require('electron-log/main')
 const config = require("./config.json");
+const { autoUpdater } = require("electron-updater");
 
 const handleQuickNavigationClick = async (menuItem, focusedWindow, _) => {
   await focusedWindow.loadURL(config.navigation[menuItem.id]);
 };
+
+log.initialize();
+
+autoUpdater.logger = log
+autoUpdater.logger.transports.file.level = "info"
 
 const createWindow = () => {
   const win = new BrowserWindow({
     width: config.windowWidth,
     height: config.windowHeight,
     show: false,
-    icon: 'resources/material_apps.png',
+    icon: 'build/256x256.png',
   });
 
   // Same behaviour as win.webContents.loadURL(...)
   win.loadURL(config.appUrl);
 
   win.once('ready-to-show', () => {
-    win.setTitle(config.title);
+    win.setTitle(app.getName());
+
+    const appMenu = Menu.getApplicationMenu();
 
     // Add quick navigation menu item
-    const appMenu = Menu.getApplicationMenu();
     const quickNavigationMenuItem = new MenuItem({
       label: 'Quick Navigation',
       id: 'quick-nav',
@@ -48,6 +56,21 @@ const createWindow = () => {
       ]
     });
     appMenu.append(quickNavigationMenuItem);
+
+    // Add about box
+    const helpMenu = new MenuItem({
+      label: 'Help',
+      id: 'help',
+      submenu: [
+        {
+          id: 'version',
+          label: `Version: ${app.getVersion()}`,
+          enabled: false
+        }
+      ]
+    });
+    appMenu.append(helpMenu);
+
     Menu.setApplicationMenu(appMenu);
 
     win.show();
@@ -63,11 +86,12 @@ const createWindow = () => {
 
 app.whenReady().then(() => {
   createWindow();
+  autoUpdater.checkForUpdatesAndNotify();
 });
 
 app.on('window-all-closed', () => {
   app.quit();
 });
 
-console.log("Session data (inc. logged in account) stored in: " + app.getPath("sessionData"));
+log.info("Session data (inc. logged in account) stored in: " + app.getPath("sessionData"));
 
