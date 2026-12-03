@@ -1,7 +1,7 @@
 {
     "appUrl": "https://calendar.google.com",
-    "windowWidth": 1600,
-    "windowHeight": 900,
+    "windowWidth": 1920,
+    "windowHeight": 1200,
     "title": "G-Apps Navigator",
     "navigation": {
         "drive": "https://drive.google.com",

@@ -2,14 +2,10 @@ const { app, BrowserWindow, Menu, MenuItem } = require('electron')
 const log = require('electron-log/main')
 const config = require("./config.json");
 const { autoUpdater } = require("electron-updater");
-const npmPackage = require("./package.json");
 
 const handleQuickNavigationClick = async (menuItem, focusedWindow, _) => {
   await focusedWindow.loadURL(config.navigation[menuItem.id]);
 };
-
-// TODO Debug logging for auto-update, auto-update itself, and default sessionData to be snake-case
-// TODO Get auto-update working by packaging locally each time, forcing dev-mode is unnecessary
 
 log.initialize();
 
@@ -28,7 +24,7 @@ const createWindow = () => {
   win.loadURL(config.appUrl);
 
   win.once('ready-to-show', () => {
-    win.setTitle(config.title);
+    win.setTitle(app.getName());
 
     const appMenu = Menu.getApplicationMenu();
 
@@ -68,7 +64,7 @@ const createWindow = () => {
       submenu: [
         {
           id: 'version',
-          label: `Version: ${npmPackage.version}`,
+          label: `Version: ${app.getVersion()}`,
           enabled: false
         }
       ]
